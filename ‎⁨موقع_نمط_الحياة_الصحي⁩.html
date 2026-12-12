@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نمط الحياة الصحي | مشروع مدرسي متكامل</title>
+  <meta name="description" content="منصة تفاعلية تهدف إلى التوعية الصحية، تقديم نصائح يومية، وتوجيهك لتبني عادات صحية مستدامة. إعداد الطالبة غنى خالد عبيدات - مدرسة حرثا الثانوية للبنات." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2e7d47;
+      --primary-dark: #1f5c33;
+      --primary-light: #e8f5ec;
+      --primary-soft: #f2f8f4;
+      --accent: #3fa360;
+      --bg-page: #f4f7f5;
+      --bg-card: #ffffff;
+      --text-main: #1b2820;
+      --text-muted: #55665c;
+      --border-color: #dce6df;
+      --gold: #c59b27;
+      --gold-bg: #fdfaf0;
+      --shadow-sm: 0 4px 14px rgba(24, 52, 34, 0.05);
+      --shadow-md: 0 10px 30px rgba(24, 52, 34, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* شريط التنقل العلوي */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(46, 125, 71, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      transition: color 0.2s;
+      padding: 4px 6px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 6px 14px;
+      gap: 8px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      width: 145px;
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* القسم الترحيبي الرئيسي */
+    .hero {
+      padding: 44px 0 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.3vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 14px;
+      color: #132118;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .hero-auth-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--primary-soft);
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, #dff3e6, #eef8f1);
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid #cce6d5;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .mini-stat span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #15241b;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* بطاقات الأقسام الرئيسية */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      font-size: 1.85rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* شبكة متتبع العادات والمبادرة */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-green {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+    }
+
+    .panel-green p {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .habit-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .habit-item.done {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .habit-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      color: #fff;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .habit-item.done .check-circle {
+      background: var(--primary);
+    }
+
+    .progress-bar-wrap {
+      background: #e4ece7;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 6px;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* خطوات المشروع */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step-box {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .step-box h4 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* بطاقة توثيق المشروع */
+    .certificate-card {
+      background: linear-gradient(180deg, #ffffff 0%, var(--gold-bg) 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .certificate-header {
+      text-align: center;
+      border-bottom: 1.5px solid rgba(197, 155, 39, 0.35);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .certificate-badge {
+      display: inline-block;
+      background: #f8efd2;
+      color: #84630c;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .certificate-header h2 {
+      font-size: 1.65rem;
+      color: #1c2820;
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .doc-item {
+      background: #fff;
+      border: 1px solid #eadca8;
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .doc-item span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .doc-item strong {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .doc-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* النماذج وحاسبة مؤشر كتلة الجسم */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .bmi-result {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      display: none;
+    }
+
+    /* النافذة المنبثقة للإرشادات */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 29, 20, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      border: none;
+      background: var(--bg-page);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .modal-tips {
+      margin: 16px 0 20px;
+      padding-right: 20px;
+      color: var(--text-muted);
+    }
+
+    .modal-tips li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background: #16261c;
+      color: #e4efe8;
+      padding: 34px 0 24px;
+      margin-top: 30px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    .footer-credit {
+      font-size: 0.92rem;
+      color: #b7cec0;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid,
+      .doc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .pillars-grid,
+      .doc-grid,
+      .steps-grid,
+      .visual-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        padding: 22px;
+      }
+    }
+
+    @media print {
+      header, .hero, #pillars, #habits, #project-steps, #tools, footer, .doc-actions {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      #documentation {
+        padding: 0;
+      }
+      .certificate-card {
+        box-shadow: none;
+        border: 3px solid var(--gold);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="brand">
+        <span class="brand-icon">🌿</span>
+        <span>نمط الحياة الصحي</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="active">الرئيسية</a></li>
+        <li><a href="#pillars">التغذية والنشاط</a></li>
+        <li><a href="#habits">خارطة العادات</a></li>
+        <li><a href="#project-steps">خطوات المشروع</a></li>
+        <li><a href="#documentation">توثيق المشروع</a></li>
+        <li><a href="#tools">تواصل معنا</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="ابحث في النصائح..." aria-label="بحث" />
+        </div>
+        <a href="#habits" class="btn-primary">ابدأ رحلتك الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الترحيبي -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-badge">مشروع نمط الحياة الصحي • منصة توعوية تفاعلية</span>
+          <h1>خطوتك الأولى نحو حياة صحية ومتكاملة</h1>
+          <p>
+            منصة تفاعلية تهدف إلى التوعية الصحية، تقديم نصائح يومية عملية، وتوجيهك لتبني عادات صحية مستدامة تحسّن جودة حياتك الجسدية والنفسية.
+          </p>
+          <div class="hero-buttons">
+            <a href="#habits" class="btn-primary">استكشف النصائح</a>
+            <a href="#pillars" class="btn-outline">تصفح الأقسام</a>
+          </div>
+          <div class="hero-auth-chip">
+            <span>🎓 إعداد الطالبة: <strong>غنى خالد عبيدات</strong> — مدرسة <strong>حرثا الثانوية للبنات</strong></span>
+            <a href="#documentation" style="color: var(--primary); font-weight: 800;">عرض بطاقة التوثيق ←</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-cards">
+            <div class="mini-stat">
+              <strong>8 أكواب</strong>
+              <span>معدل شرب الماء اليومي الموصى به للحفاظ على النشاط</span>
+            </div>
+            <div class="mini-stat">
+              <strong>30 دقيقة</strong>
+              <span>من المشي أو النشاط البدني المعتدل يومياً</span>
+            </div>
+            <div class="mini-stat">
+              <strong>7 - 8 ساعات</strong>
+              <span>نوم عميق ومنتظم لتعزيز التركيز والصحة النفسية</span>
+            </div>
+            <div class="mini-stat">
+              <strong>5 حصص</strong>
+              <span>من الخضار والفواكه الطازجة المتنوعة كل يوم</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأقسام الرئيسية -->
+  <section id="pillars">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>الأقسام الرئيسية للحياة الصحية</h2>
+          <p>اختر أي قسم للاطلاع على الإرشادات العملية والنصائح اليومية المعتمدة</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid" id="pillarsContainer">
+        <article class="pillar-card" data-keywords="تغذية وجبات طعام فواكه خضار ماء سعرات">
+          <div>
+            <div class="pillar-icon">🥗</div>
+            <h3>التغذية المتوازنة</h3>
+            <p>دليلك للوجبات الغذائية الصحية وتوزيع العناصر الغذائية والسعرات المناسبة.</p>
+          </div>
+          <button class="btn-outline" onclick="openPillarModal('nutrition')">اقرأ الإرشادات</button>
+        </article>
+
+        <article class="pillar-card" data-keywords="رياضة نشاط بدني مشي تمارين لياقة حركة">
+          <div>
+            <div class="pillar-icon">🏃‍♀️</div>
+            <h3>اللياقة والنشاط البدني</h3>
+            <p>تمارين يومية بسيطة وممتعة تناسب كافة الأعمار والمستويات الدراسية.</p>
+          </div>
+          <button class="btn-outline" onclick="openPillarModal('fitness')">اقرأ الإرشادات</button>
+        </article>
+
+        <article class="pillar-card" data-keywords="صحة نفسية نوم راحة توتر استرخاء تركيز">
+          <div>
+            <div class="pillar-icon">🧘‍♀️</div>
+            <h3>الصحة النفسية والنوم</h3>
+            <p>نصائح لإدارة ضغوط الدراسة وتنظيم الوقت وتحسين جودة النوم والراحة.</p>
+          </div>
+          <button class="btn-outline" onclick="openPillarModal('mental')">اقرأ الإرشادات</button>
+        </article>
+
+        <article class="pillar-card" data-keywords="وعي صحي وقاية فحوصات نظافة مناعة">
+          <div>
+            <div class="pillar-icon">🩺</div>
+            <h3>الوعي الصحي والوقاية</h3>
+            <p>مقالات طبية مبسطة وإرشادات وقائية لتعزيز المناعة والوقاية من الأمراض.</p>
+          </div>
+          <button class="btn-outline" onclick="openPillarModal('prevention')">اقرأ الإرشادات</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- متتبع العادات والمبادرة المدرسية -->
+  <section id="habits">
+    <div class="container">
+      <div class="split-grid">
+        <div class="panel-card panel-green">
+          <span style="display:inline-block; background:rgba(255,255,255,0.18); padding:4px 12px; border-radius:999px; font-size:0.85rem; margin-bottom:10px;">
+            مبادرة مدرسية توعوية
+          </span>
+          <h2 style="font-size:1.6rem; margin-bottom:12px;">انضم إلينا في مشروعنا المدرسي المشترك</h2>
+          <p style="margin-bottom:18px;">
+            يهدف هذا الموقع الإلكتروني المتكامل إلى نشر ثقافة نمط الحياة الصحي بين الطالبات والمجتمع المحلي، وتحويل المعلومات النظرية إلى خطوات يومية سهلة التطبيق.
+          </p>
+          <ul style="list-style:none; display:grid; gap:10px; font-size:0.95rem;">
+            <li>✅ التخطيط السليم للوجبات المدرسية والمنزلية المتوازنة.</li>
+            <li>✅ تقليل الجلوس الطويل أمام الشاشات واستبداله بالحركة.</li>
+            <li>✅ بناء روتين نوم صحي يدعم التحصيل الدراسي والنشاط الذهني.</li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <h2 style="font-size:1.45rem;">خارطة طريق نحو العادات الصحية</h2>
+            <span id="progressText" style="font-weight:800; color:var(--primary);">0%</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.92rem;">اضغط على العادات التي أنجزتها اليوم لمتابعة تقدمك:</p>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+
+          <ul class="habit-list" id="habitList">
+            <li class="habit-item" onclick="toggleHabit(this)">
+              <div class="habit-left"><span class="check-circle">✓</span> تناول وجبة إفطار صحية متكاملة</div>
+              <span>🍎</span>
+            </li>
+            <li class="habit-item" onclick="toggleHabit(this)">
+              <div class="habit-left"><span class="check-circle">✓</span> شرب 8 أكواب من الماء خلال اليوم</div>
+              <span>💧</span>
+            </li>
+            <li class="habit-item" onclick="toggleHabit(this)">
+              <div class="habit-left"><span class="check-circle">✓</span> ممارسة المشي أو الرياضة لمدة 30 دقيقة</div>
+              <span>👟</span>
+            </li>
+            <li class="habit-item" onclick="toggleHabit(this)">
+              <div class="habit-left"><span class="check-circle">✓</span> النوم المبكر لمدة لا تقل عن 7 ساعات</div>
+              <span>🌙</span>
+            </li>
+            <li class="habit-item" onclick="toggleHabit(this)">
+              <div class="habit-left"><span class="check-circle">✓</span> تقليل السكريات والمشروبات الغازية</div>
+              <span>🥗</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- مراحل إعداد المشروع -->
+  <section id="project-steps">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>مراحل إعداد وتصميم المشروع (المهمة 1)</h2>
+          <p>الخطوات الإرشادية المتبعة لبناء موقع إلكتروني متكامل يُعنى بنمط الحياة الصحي</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">الخطوة 1</span>
+          <h4>تحديد الفئة المستهدفة</h4>
+          <p>توجيه محتوى الموقع إلى الطلبة، الشباب، وأفراد الأسرة الراغبين في تحسين عاداتهم الصحية اليومية.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">الخطوة 2</span>
+          <h4>تحديد أهداف الموقع</h4>
+          <p>نشر التوعية الصحية، وتقديم نصائح عملية في التغذية، النشاط البدني، والصحة النفسية.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">الخطوة 3</span>
+          <h4>الاطلاع على مواقع مشابهة</h4>
+          <p>إجراء بحث بصري في منصات التوعية الصحية للاستفادة من تنظيم الأقسام وسهولة التصفح.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">الخطوة 4</span>
+          <h4>التصميم الورقي لبنية الموقع</h4>
+          <p>تخطيط الأقسام الرئيسية، عناوين البطاقات، والمحتوى التفاعلي المتوقع في كل جزء.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">الخطوة 5</span>
+          <h4>إعداد الخريطة الذهنية</h4>
+          <p>تنظيم الأفكار والمحاور الأربعة الأساسية بوضوح لضمان تصميم بسيط وسهل الاستخدام.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">الخطوة 6</span>
+          <h4>التنفيذ والمعاينة النهائية</h4>
+          <p>تطوير الموقع بواجهة عربية متجاوبة واختبار جميع الروابط والأدوات التفاعلية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بطاقة توثيق المشروع -->
+  <section id="documentation">
+    <div class="container">
+      <div class="certificate-card">
+        <div class="certificate-header">
+          <span class="certificate-badge">وثيقة اعتماد المشروع المدرسي</span>
+          <h2>بطاقة توثيق مشروع: نمط الحياة الصحي</h2>
+          <p style="color:var(--text-muted); margin-top:4px;">تم إعداد وتصميم هذا الموقع الإلكتروني كمشروع تعليمي متكامل</p>
+        </div>
+
+        <div class="doc-grid">
+          <div class="doc-item">
+            <span>إعداد وتنفيذ الطالبة</span>
+            <strong>غنى خالد عبيدات</strong>
+          </div>
+          <div class="doc-item">
+            <span>إشراف المعلمة الفاضلة</span>
+            <strong>لينا المصاروة</strong>
+          </div>
+          <div class="doc-item">
+            <span>مديرة المدرسة الفاضلة</span>
+            <strong>هناء عبيدات</strong>
+          </div>
+          <div class="doc-item">
+            <span>المدرسة</span>
+            <strong>حرثا الثانوية للبنات</strong>
+          </div>
+        </div>
+
+        <div class="doc-actions">
+          <button class="btn-primary" onclick="window.print()">🖨️ طباعة بطاقة التوثيق / حفظ PDF</button>
+          <button class="btn-outline" onclick="copyDocumentation()">📋 نسخ بيانات التوثيق</button>
+        </div>
+        <p id="copyFeedback" style="text-align:center; color:var(--primary); font-weight:700; margin-top:10px; display:none;">
+          تم نسخ بيانات التوثيق بنجاح!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- حاسبة مؤشر كتلة الجسم ونموذج التواصل -->
+  <section id="tools">
+    <div class="container">
+      <div class="split-grid">
+        <div class="panel-card">
+          <h3 style="font-size:1.35rem; margin-bottom:6px;">حاسبة مؤشر كتلة الجسم (BMI)</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">أداة تفاعلية سريعة لتقييم توازن الوزن مع الطول</p>
+          <div class="form-group">
+            <label for="weightInput">الوزن (بالكيلوغرام)</label>
+            <input type="number" id="weightInput" placeholder="مثال: 58" min="20" max="250" />
+          </div>
+          <div class="form-group">
+            <label for="heightInput">الطول (بالسنتيمتر)</label>
+            <input type="number" id="heightInput" placeholder="مثال: 165" min="100" max="230" />
+          </div>
+          <button class="btn-primary" onclick="calculateBMI()">احسب المؤشر الآن</button>
+          <div class="bmi-result" id="bmiResult"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="font-size:1.35rem; margin-bottom:6px;">تواصل معنا وشارك اقتراحك</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">نرحب بملاحظاتكم واقتراحاتكم لتطوير محتوى الموقع الصحي</p>
+          <form onsubmit="submitContact(event)">
+            <div class="form-group">
+              <label for="senderName">الاسم</label>
+              <input type="text" id="senderName" required placeholder="أدخل اسمك الكريم" />
+            </div>
+            <div class="form-group">
+              <label for="senderMsg">رسالتك أو نصيحتك الصحية</label>
+              <textarea id="senderMsg" rows="3" required placeholder="اكتب رسالتك هنا..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">إرسال الرسالة</button>
+            <p id="contactFeedback" style="color:var(--primary); font-weight:700; margin-top:10px; display:none;">
+              شكراً لتواصلك! تم استلام رسالتك بنجاح.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="brand" style="color:#fff;">
+          <span class="brand-icon">🌿</span>
+          <span>نمط الحياة الصحي</span>
+        </div>
+        <div style="font-size:0.92rem;">
+          إعداد الطالبة: <strong>غنى خالد عبيدات</strong> | إشراف المعلمة: <strong>لينا المصاروة</strong> | مديرة المدرسة: <strong>هناء عبيدات</strong>
+        </div>
+      </div>
+      <p class="footer-credit">
+        جميع الحقوق محفوظة © مشروع نمط الحياة الصحي — مدرسة حرثا الثانوية للبنات
+      </p>
+    </div>
+  </footer>
+
+  <!-- نافذة الإرشادات المنبثقة -->
+  <div class="modal-backdrop" id="pillarModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closePillarModal()" aria-label="إغلاق">✕</button>
+      <h3 id="modalTitle" style="font-size:1.4rem; color:var(--primary-dark); margin-bottom:8px;"></h3>
+      <p id="modalDesc" style="color:var(--text-muted); font-size:0.95rem;"></p>
+      <ul class="modal-tips" id="modalTips"></ul>
+      <button class="btn-primary" onclick="closePillarModal()">حسناً، فهمت</button>
+    </div>
+  </div>
+
+  <script>
+    const pillarData = {
+      nutrition: {
+        title: "🥗 إرشادات التغذية المتوازنة",
+        desc: "التغذية السليمة هي حجر الأساس للطاقة والتركيز والوقاية من الأمراض.",
+        tips: [
+          "اجعل نصف طبقك اليومي من الخضروات والفواكه الطازجة المتنوعة.",
+          "احرص على تناول وجبة إفطار متكاملة قبل الذهاب إلى المدرسة.",
+          "استبدل المشروبات الغازية والعصائر المحلاة بالماء والحليب الطبيعي.",
+          "قلل من الأطعمة المقلية والوجبات السريعة الغنية بالدهون المشبعة."
+        ]
+      },
+      fitness: {
+        title: "🏃‍♀️ إرشادات اللياقة والنشاط البدني",
+        desc: "الحركة المنتظمة تقوي العضلات والقلب وتحسّن المزاج العام.",
+        tips: [
+          "خصص 30 دقيقة يومياً للمشي السريع أو التمارين الهوائية الخفيفة.",
+          "خذ استراحة حركية لمدة 5 دقائق كل ساعة أثناء الدراسة أو استخدام الحاسوب.",
+          "استخدم الدرج بدلاً من المصعد كلما أمكن ذلك.",
+          "مارس تمارين الإطالة الصباحية لتنشيط الدورة الدموية."
+        ]
+      },
+      mental: {
+        title: "🧘‍♀️ إرشادات الصحة النفسية والنوم",
+        desc: "التوازن النفسي والنوم الجيد يعززان الذاكرة والقدرة على الإبداع.",
+        tips: [
+          "حافظ على مواعيد ثابتة للنوم والاستيقاظ بمعدل 7 إلى 8 ساعات ليلاً.",
+          "تجنب استخدام الهاتف أو الشاشات قبل النوم بنصف ساعة على الأقل.",
+          "نظم جدولك الدراسي لتقليل التوتر والضغط النفسي قبل الامتحانات.",
+          "مارس تمارين التنفس العميق والهدوء عند الشعور بالإرهاق."
+        ]
+      },
+      prevention: {
+        title: "🩺 إرشادات الوعي الصحي والوقاية",
+        desc: "الوقاية خير من العلاج عبر الالتزام بالعادات الصحية السليمة.",
+        tips: [
+          "احرص على غسل اليدين بانتظام بالماء والصابون.",
+          "حافظ على نظافة البيئة المدرسية والمنزلية وتهوية الغرف جيداً.",
+          "التزم بالفحوصات الدورية واستشر الطبيب عند ظهور أي أعراض.",
+          "حافظ على صحة الفم والأسنان بتنظيفها مرتين يومياً على الأقل."
+        ]
+      }
+    };
+
+    function openPillarModal(key) {
+      try {
+        const data = pillarData[key];
+        if (!data) return;
+        document.getElementById("modalTitle").textContent = data.title;
+        document.getElementById("modalDesc").textContent = data.desc;
+        const list = document.getElementById("modalTips");
+        list.innerHTML = "";
+        data.tips.forEach(tip => {
+          const li = document.createElement("li");
+          li.textContent = tip;
+          list.appendChild(li);
+        });
+        document.getElementById("pillarModal").classList.add("open");
+      } catch (err) {
+        console.error("Error opening modal:", err);
+      }
+    }
+
+    function closePillarModal() {
+      document.getElementById("pillarModal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "pillarModal") {
+        closePillarModal();
+      }
+    }
+
+    function toggleHabit(item) {
+      try {
+        item.classList.toggle("done");
+        const all = document.querySelectorAll("#habitList .habit-item").length;
+        const done = document.querySelectorAll("#habitList .habit-item.done").length;
+        const pct = Math.round((done / all) * 100);
+        document.getElementById("progressBar").style.width = pct + "%";
+        document.getElementById("progressText").textContent = pct + "%";
+      } catch (err) {
+        console.error("Error updating habit progress:", err);
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", function () {
+      const q = this.value.trim().toLowerCase();
+      const cards = document.querySelectorAll("#pillarsContainer .pillar-card");
+      cards.forEach(card => {
+        const text = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
+        card.style.display = text.includes(q) ? "flex" : "none";
+      });
+    });
+
+    function calculateBMI() {
+      const w = parseFloat(document.getElementById("weightInput").value);
+      const hCm = parseFloat(document.getElementById("heightInput").value);
+      const box = document.getElementById("bmiResult");
+      if (!w || !hCm || w <= 0 || hCm <= 0) {
+        box.style.display = "block";
+        box.textContent = "يرجى إدخال قيم صحيحة للوزن والطول.";
+        return;
+      }
+      const hM = hCm / 100;
+      const bmi = (w / (hM * hM)).toFixed(1);
+      let status = "";
+      if (bmi < 18.5) status = "نقص في الوزن — يُنصح بزيادة الوجبات الصحية المغذية.";
+      else if (bmi < 25) status = "وزن مثالي وصحي — حافظ على عاداتك الرائعة!";
+      else if (bmi < 30) status = "زيادة بسيطة في الوزن — يُنصح بزيادة النشاط البدني.";
+      else status = "سمنة — يُفضل استشارة مختص تغذية لوضع خطة صحية.";
+      box.style.display = "block";
+      box.textContent = `مؤشر كتلة الجسم (BMI) هو: ${bmi} (${status})`;
+    }
+
+    function copyDocumentation() {
+      const text = "مشروع: نمط الحياة الصحي | إعداد الطالبة: غنى خالد عبيدات | إشراف المعلمة: لينا المصاروة | مديرة المدرسة: هناء عبيدات | مدرسة حرثا الثانوية للبنات";
+      const fb = document.getElementById("copyFeedback");
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        fb.style.display = "block";
+        setTimeout(() => { fb.style.display = "none"; }, 3000);
+      } catch (err) {
+        console.error("Copy failed:", err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      document.getElementById("contactFeedback").style.display = "block";
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
